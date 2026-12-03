@@ -3759,7 +3759,7 @@
             } else if (rem && rem.status === 'sent') {
                 text = `Reminder emailed ${when(rem.sentAt)}.`;
             } else if (rem && rem.status === 'skipped') {
-                text = { paid: 'No reminder needed: they paid.', declined: 'No reminder: the request was declined.', reminders_off: 'Not sent: reminders were switched off.' }[rem.reason] || 'Reminder not sent.';
+                text = { paid: 'No reminder needed: they paid.', paid_recently: 'No reminder needed: they paid for another order this week.', declined: 'No reminder: the request was declined.', reminders_off: 'Not sent: reminders were switched off.' }[rem.reason] || 'Reminder not sent.';
             } else if (rem && rem.status === 'cancelled') {
                 text = 'Reminder cancelled.';
                 if (currentReminderLink) buttons = sendNow;
