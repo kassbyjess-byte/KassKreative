@@ -250,6 +250,8 @@ body[data-view=design]{padding-bottom:0!important}
 .email-design-status:empty{display:none}
 
 @media(max-width:1100px){.dz-layout{gap:36px}}
+/* computers: all nine elastic colours on one line (Jess, Dec 12) */
+@media(min-width:861px){#string-options{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px 2px}#string-options .dz-dot{width:auto;min-width:0}}
 /* phones and small tablets: preview first, then the choices, with Add to bag fixed to the bottom of the screen */
 @media(max-width:860px){
 .dz{padding:14px 5% 0}
