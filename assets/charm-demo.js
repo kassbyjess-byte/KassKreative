@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id);
 // the newer one shows it inline in the "Charms" section, a dozen at a time.
 const inline=()=>!$('charm-demo-dialog');
 const FIRST=12;let showAll=false;
-function photo(c){const f=c.frame;return `<div class="charm-demo-photo charm-individual"><img src="${c.image}" alt="${c.name}" style="width:${f.width}%;height:${f.height}%;left:${f.left}%;top:${f.top}%;filter:brightness(${c.brightness||1})" loading="lazy"></div>`;}
+function photo(c,tag){const f=c.frame,t=tag||'div';return `<${t} class="charm-demo-photo charm-individual"><img src="${c.image}" alt="${c.name}" style="width:${f.width}%;height:${f.height}%;left:${f.left}%;top:${f.top}%;filter:brightness(${c.brightness||1})" loading="lazy"></${t}>`;}
 function update(){
 const selected=entries.filter(c=>chosen.has(c.id)),total=selected.reduce((s,c)=>s+c.price,0);
 if($('charm-demo-count'))$('charm-demo-count').textContent=selected.length+' selected';if($('charm-demo-subtotal'))$('charm-demo-subtotal').textContent='$'+total+' CAD';
@@ -22,8 +22,8 @@ const list=entries.filter(c=>(finishFilter==='All'||c.finish===finishFilter)&&(p
 if(inline()){
 const shown=showAll?list:list.slice(0,FIRST);
 grid.innerHTML=shown.map(c=>c.available===false
-?`<button type="button" class="charm-demo-card is-soldout" disabled aria-label="${c.id} ${c.name}, sold out">${photo(c)}<span class="charm-demo-info"><span class="charm-demo-code">${c.id}</span><span class="charm-demo-name">${c.name}</span><span class="charm-demo-price">Sold out</span></span></button>`
-:`<button type="button" class="charm-demo-card${chosen.has(c.id)?' is-selected':''}" data-add="${c.id}" aria-pressed="${chosen.has(c.id)}" aria-label="${c.id} ${c.name}, $${c.price} CAD">${photo(c)}<span class="charm-demo-info"><span class="charm-demo-code">${c.id}</span><span class="charm-demo-name">${c.name}</span><span class="charm-demo-price">$${c.price}</span></span></button>`).join('')||'<p class="subtle">No charms match these filters.</p>';
+?`<button type="button" class="charm-demo-card is-soldout" disabled aria-label="${c.id} ${c.name}, sold out">${photo(c,'span')}<span class="charm-demo-info"><span class="charm-demo-code">${c.id}</span><span class="charm-demo-name">${c.name}</span><span class="charm-demo-price">Sold out</span></span></button>`
+:`<button type="button" class="charm-demo-card${chosen.has(c.id)?' is-selected':''}" data-add="${c.id}" aria-pressed="${chosen.has(c.id)}" aria-label="${c.id} ${c.name}, $${c.price} CAD">${photo(c,'span')}<span class="charm-demo-info"><span class="charm-demo-code">${c.id}</span><span class="charm-demo-name">${c.name}</span><span class="charm-demo-price">$${c.price}</span></span></button>`).join('')||'<p class="subtle">No charms match these filters.</p>';
 const more=$('charm-demo-more');if(more){more.hidden=showAll||list.length<=FIRST;more.textContent='Show all '+list.length+' charms';}
 }else{
 grid.innerHTML=list.map(c=>`<article class="charm-demo-card ${chosen.has(c.id)?'is-selected':''}${c.available===false?' is-soldout':''}">${photo(c)}<div class="charm-demo-info"><span class="charm-demo-code">${c.id}</span><h3>${c.name}</h3><p>$${c.price} CAD</p>${c.available===false?`<button type="button" disabled>Sold out</button>`:`<button type="button" data-add="${c.id}" aria-pressed="${chosen.has(c.id)}">${chosen.has(c.id)?'Selected ✓':'Add charm +'}</button>`}</div></article>`).join('');
