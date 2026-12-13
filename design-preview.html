@@ -99,11 +99,6 @@ body[data-view=design]{padding-bottom:0!important}
 .dz-sum-extra{font-size:12px}
 .dz-sum-sub:empty,.dz-sum-extra:empty{display:none}
 .dz-sum-price{font-size:18px;white-space:nowrap;color:var(--ink)}
-.dz-ship{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:8px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
-.dz-ship-line{margin:0;flex:1 1 220px}
-.dz-ship-line:empty{display:none}
-.dz-ship-pick{white-space:nowrap}
-.dz-ship-pick select{width:auto;max-width:170px;margin:0 0 0 4px;padding:4px 6px;font-size:12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
 .dz-caption{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
 .dz-caption .textbutton{font-size:12px;margin:0}
 .dz-preview-note{margin:6px 0 14px}
@@ -198,7 +193,7 @@ body[data-view=design]{padding-bottom:0!important}
 .dz-option+.dz-option{border-top:1px solid var(--line)}
 .dz-option-row{display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer}
 .dz-icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:4px;background:var(--studio-mist,#e4ecf1);color:var(--accent);font:20px/1 Georgia,serif}
-.dz-icon-dots{font-weight:bold;-webkit-text-stroke:1px currentColor;color:transparent;text-decoration:none}
+.dz-icon-dots{font-style:italic;text-decoration:underline dotted 2px;text-underline-offset:3px}
 .dz-option-text{flex:1;display:flex;flex-direction:column;min-width:0}
 .dz-option-text strong{font-size:13px;font-weight:600}
 .dz-option-text small{font-size:12px;color:var(--muted)}
@@ -222,11 +217,13 @@ body[data-view=design]{padding-bottom:0!important}
 #charm-demo-filters .charm-price{flex:0 1 auto;min-width:0;font-size:12px}
 #charm-demo-filters .charm-price select{display:inline-block;width:auto;margin:0 0 0 6px;padding:5px 8px;border:1px solid var(--line);background:#fff;font-size:12px}
 .dz-charms .charm-demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0}
-.dz-charms .charm-demo-card{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-align:left;overflow:hidden}
+.dz-charms .charm-demo-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-align:left;overflow:hidden}
 .dz-charms .charm-demo-card.is-selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .dz-charms .charm-demo-card.is-selected:after{content:'✓';position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;line-height:18px;text-align:center}
 .dz-charms .charm-demo-card.is-soldout{cursor:not-allowed}
-.dz-charms .charm-demo-info{display:flex;flex-direction:column;gap:1px;padding:6px 7px 8px}
+.dz-charms .charm-demo-photo{display:block;width:100%;height:0;padding-top:100%;aspect-ratio:auto}
+.dz-charms .charm-demo-info{display:block;padding:6px 7px 8px}
+.dz-charms .charm-demo-info>span{display:block}
 .dz-charms .charm-demo-code{margin:0;font-size:9px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
 .dz-charms .charm-demo-name{font-size:11px;line-height:1.25;min-height:2.5em}
 .dz-charms .charm-demo-price{font-size:11px;color:var(--muted)}
@@ -266,7 +263,6 @@ body[data-view=design]{padding-bottom:0!important}
 .dz-preview .journal-live-preview{max-width:250px}
 .dz-preview .journal-live-preview svg{max-height:none}
 .dz-summary{order:2}
-.dz-ship{order:3}
 .dz-preview-note{order:4;margin-bottom:24px}
 .dz-options{order:5}
 .dz-buy{order:6;position:sticky;bottom:0;z-index:30;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;margin:20px -5.56% 0;padding:10px 5.56% calc(10px + env(safe-area-inset-bottom));background:rgba(248,246,243,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(56,42,37,.08)}
@@ -275,10 +271,7 @@ body[data-view=design]{padding-bottom:0!important}
 .dz-buy-thumb.pulse{animation:dzpulse .7s ease}
 .dz-buy-text{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
 .dz-buy-label{min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dz-buy-right{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 .dz-buy-total{font-size:15px;font-weight:500;white-space:nowrap}
-.dz-buy-ship{font-size:11px;line-height:1.3;color:var(--muted);white-space:nowrap}
-.dz-buy-ship:empty{display:none}
 .dz-error,.dz-add{grid-column:1/-1}
 .dz-add{padding:13px 14px;font-size:12px}
 .dz-step{padding-bottom:22px;margin-bottom:22px}
@@ -300,11 +293,10 @@ body[data-view=design]{padding-bottom:0!important}
 <div class="dz-left">
 <div class="dz-preview"><div id="journal-preview" class="journal-live-preview"></div><p class="dz-preview-hint" id="preview-hint">Choose your leather to begin</p></div>
 <div class="dz-summary" aria-live="polite"><div class="dz-sum-text"><p class="dz-sum-main" id="preview-label"></p><p class="dz-sum-sub" id="preview-sub"></p><p class="dz-sum-extra" id="preview-extra"></p></div><p class="dz-sum-price" id="preview-total"></p></div>
-<div class="dz-ship"><p class="dz-ship-line" id="preview-ship" aria-live="polite"></p><label class="dz-ship-pick">Shipping to <select id="ship-country" autocomplete="country"><option value="">Choose your country</option><option value="CA">Canada</option><option value="US">United States</option><option disabled>──────────</option><option value="AF">Afghanistan</option><option value="AX">Åland Islands</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AS">American Samoa</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AI">Anguilla</option><option value="AG">Antigua &amp; Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AW">Aruba</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BM">Bermuda</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia &amp; Herzegovina</option><option value="BW">Botswana</option><option value="BR">Brazil</option><option value="IO">British Indian Ocean Territory</option><option value="VG">British Virgin Islands</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CV">Cape Verde</option><option value="BQ">Caribbean Netherlands</option><option value="KY">Cayman Islands</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CX">Christmas Island</option><option value="CC">Cocos (Keeling) Islands</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo - Brazzaville</option><option value="CD">Congo - Kinshasa</option><option value="CK">Cook Islands</option><option value="CR">Costa Rica</option><option value="CI">Côte d’Ivoire</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CW">Curaçao</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FK">Falkland Islands</option><option value="FO">Faroe Islands</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GF">French Guiana</option><option value="PF">French Polynesia</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GI">Gibraltar</option><option value="GR">Greece</option><option value="GL">Greenland</option><option value="GD">Grenada</option><option value="GP">Guadeloupe</option><option value="GU">Guam</option><option value="GT">Guatemala</option><option value="GG">Guernsey</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HK">Hong Kong SAR China</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IM">Isle of Man</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JE">Jersey</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="XK">Kosovo</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MO">Macao SAR China</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MQ">Martinique</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="YT">Mayotte</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MS">Montserrat</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar (Burma)</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NC">New Caledonia</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="NU">Niue</option><option value="NF">Norfolk Island</option><option value="KP">North Korea</option><option value="MK">North Macedonia</option><option value="MP">Northern Mariana Islands</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PS">Palestinian Territories</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PN">Pitcairn Islands</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="PR">Puerto Rico</option><option value="QA">Qatar</option><option value="RE">Réunion</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">São Tomé &amp; Príncipe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SX">Sint Maarten</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="BL">St. Barthélemy</option><option value="SH">St. Helena</option><option value="KN">St. Kitts &amp; Nevis</option><option value="LC">St. Lucia</option><option value="MF">St. Martin</option><option value="PM">St. Pierre &amp; Miquelon</option><option value="VC">St. Vincent &amp; Grenadines</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TK">Tokelau</option><option value="TO">Tonga</option><option value="TT">Trinidad &amp; Tobago</option><option value="TN">Tunisia</option><option value="TR">Türkiye</option><option value="TM">Turkmenistan</option><option value="TC">Turks &amp; Caicos Islands</option><option value="TV">Tuvalu</option><option value="UM">U.S. Outlying Islands</option><option value="VI">U.S. Virgin Islands</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="WF">Wallis &amp; Futuna</option><option value="EH">Western Sahara</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select></label></div>
 <p class="dz-caption dz-preview-note">The illustration is a guide. Every hide is unique.</p>
 <div class="dz-buy" id="order-bar" role="region" aria-label="Add to bag">
 <button type="button" class="dz-buy-thumb" id="order-bar-thumb" aria-label="See your journal"></button>
-<div class="dz-buy-text"><span class="dz-buy-label" id="order-bar-label"></span><span class="dz-buy-right"><strong class="dz-buy-total" id="order-bar-total" aria-live="polite"></strong><span class="dz-buy-ship" id="order-bar-ship"></span></span></div>
+<div class="dz-buy-text"><span class="dz-buy-label" id="order-bar-label"></span><strong class="dz-buy-total" id="order-bar-total" aria-live="polite"></strong></div>
 <p class="dz-error" id="form-error" role="alert" hidden></p>
 <button type="button" class="button primary dz-add" id="review" aria-disabled="true">Add to bag</button>
 </div>
@@ -364,8 +356,6 @@ body[data-view=design]{padding-bottom:0!important}
 <div class="dz-fields" data-custom-fields="lace" hidden><label>Ribbon or lace<select id="lace-material"><option>Lace</option><option selected>Ribbon</option></select></label><label>Colour<select id="lace-colour"><option value="">Choose a colour</option><option>Cream</option><option>Baby Blue</option><option>Baby Pink</option><option>Dark Green</option><option>Brown</option><option>Purple</option></select></label><p class="dz-caption lace-note" id="lace-note" hidden>Our lace comes in cream.</p></div></div>
 <div class="dz-option"><label class="dz-option-row"><span class="dz-icon dz-icon-dots" aria-hidden="true">J</span><span class="dz-option-text"><strong>Hand-stippled initial</strong><small>Your initial made dot by dot.</small></span><input type="checkbox" data-custom="stipple"></label>
 <div class="dz-fields" data-custom-fields="stipple" hidden><label>Initial<select id="stipple-initial"><option value="">Choose a letter</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select></label><label>Placement<select id="stipple-placement"><option>Bottom right corner</option><option>Center (front)</option></select></label></div></div>
-<div class="dz-option"><label class="dz-option-row"><span class="dz-icon" aria-hidden="true">◎</span><span class="dz-option-text"><strong>Grommet design</strong></span><input type="checkbox" data-custom="grommet"></label>
-<div class="dz-fields" data-custom-fields="grommet" hidden></div></div>
 <div class="dz-option"><label class="dz-option-row"><span class="dz-icon" aria-hidden="true">∿</span><span class="dz-option-text"><strong>The wave journal</strong></span><input type="checkbox" data-custom="wavy"></label>
 <div class="dz-fields" data-custom-fields="wavy" hidden></div></div>
 <p class="dz-caption dz-limit" id="custom-limit" hidden>That’s the most for one journal: up to 3 custom designs.</p>
@@ -385,7 +375,7 @@ body[data-view=design]{padding-bottom:0!important}
 </div>
 </div>
 </section>
-<ul class="dz-facts"><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2M7.8 5.1l8.4 4.6"/></svg><span id="review-time">Handcrafted to order · made and shipped within 7–10 business days</span></li></ul>
+<ul class="dz-facts"><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2M7.8 5.1l8.4 4.6"/></svg><span id="review-time">Handcrafted to order · made and shipped within 2–10 business days</span></li></ul>
 <div class="dz-email email-design" id="email-design"><button type="button" class="textbutton" id="review-email-link">Not ready yet? Email me my design</button>
 <form class="email-design-form" id="email-design-form" hidden novalidate><label for="email-design-input">Email me my design</label><div class="email-design-row"><input id="email-design-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required><button type="submit" class="button primary">Send</button></div><label class="newsletter-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><p class="email-design-fine">We’ll email your design with a link back to it, once. No newsletter unless you sign up.</p><p class="email-design-status" id="email-design-status" role="status" aria-live="polite"></p></form></div>
 </div>
@@ -564,7 +554,6 @@ function sync(){
   btn.setAttribute('aria-disabled',String(!!m));btn.classList.toggle('is-waiting',!!m);
   updateJournalPreview(d);
   try{updateThumb(d)}catch(e){}
-  try{renderShip();fetchEstimate()}catch(e){}
   saveDesign();
 }
 window.sync=sync;
@@ -603,7 +592,7 @@ function saveDesign(){if(!designSaveReady||!designTouched)return;clearTimeout(sa
     customs:customBoxes().filter(x=>x.checked).map(x=>x.dataset.custom),fields,charms:selectedCharms().map(c=>c.id)}))}catch(e){}},250)}
 ['input','change','click'].forEach(type=>document.addEventListener(type,e=>{const t=e.target;if(!(t instanceof Element))return;
   if(type==='click'&&!t.closest('[data-select],[data-size],[data-elastic],[data-eyelet],[data-add],[data-remove]'))return;
-  if(t.closest('#design')&&!t.closest('#design-restored,#email-design,.dz-ship')){designTouched=true;saveDesign()}},true));
+  if(t.closest('#design')&&!t.closest('#design-restored,#email-design')){designTouched=true;saveDesign()}},true));
 
 // where the design starts: a bag journal being changed > a link > a leather picked on The Leathers page > a design saved on this device > blank
 const linkLeather=(q.get('leather')||'').trim().toLowerCase().replace(/[^a-z]/g,'');
@@ -659,69 +648,8 @@ function renderBanner(){
   box.hidden=false;
 }
 
-// ---- shipping, shown apart from the journal price. The country is the customer's own pick (remembered),
-// or where they're connecting from (Cloudflare), or chosen here.
-const SHIP_KEY='kass-ship-country',shipSel=$('ship-country');
-const validCountry=c=>!!(shipSel&&c&&[...shipSel.options].some(o=>o.value===c&&!o.disabled));
-let shipCountry='',est=null,estKey='',estSeq=0,detecting=false,detectNote='';
-const estCache=(()=>{try{return JSON.parse(sessionStorage.getItem('kass-ship-est'))||{}}catch(e){return {}}})();
-const keep=(k,d)=>{estCache[k]=d;try{sessionStorage.setItem('kass-ship-est',JSON.stringify(estCache))}catch(e){}};
-try{const c=localStorage.getItem(SHIP_KEY);if(validCountry(c)){shipSel.value=c;shipCountry=c}}catch(e){}
-const countryLabel=()=>{const o=shipSel&&shipSel.selectedOptions[0];const n=o&&o.value?o.textContent:'';return /^(United |Netherlands$|Philippines$|Bahamas$|Czech Republic$|Dominican Republic$|Maldives$|Gambia$|Central African)/.test(n)?'the '+n:n};
-const orderItems=()=>{const d=designData();return [...bag.filter(j=>!editing||j.id!==editing.id),...(d.size&&d.leather?[d]:[])].filter(j=>!isVision(j))};
-const orderShape=()=>{const items=orderItems();return {size:items.some(j=>j.size==='A5')?'A5':'A6',count:Math.max(1,Math.min(items.length,MAX_ITEMS))}};
-function estimateKey(){const items=orderItems(),o=orderShape();return shipCountry&&items.length?[shipCountry,o.size,o.count].join('|'):''}
-async function fetchEstimate(){
-  const key=estimateKey();
-  if(key===estKey)return;
-  estKey=key;est=key&&estCache[key]||null;
-  if(!key||est)return renderShip();
-  const seq=++estSeq;renderShip();
-  try{
-    const [c,sz,count]=key.split('|');
-    const r=await fetch(API_BASE+'/api/shipping-estimate?country='+encodeURIComponent(c)+'&size='+sz+'&count='+count);
-    const d=await r.json();
-    if(seq!==estSeq)return;
-    est=r.ok?d:{available:false};
-    if(r.ok)keep(key,d);
-  }catch(e){if(seq===estSeq)est={available:false,offline:true}}
-  renderShip();
-}
-async function detectCountry(){
-  if(shipCountry||!shipSel)return;
-  const o=orderShape();detecting=true;renderShip();
-  try{
-    const r=await fetch(API_BASE+'/api/shipping-estimate?size='+o.size+'&count='+o.count);
-    const d=await r.json();
-    if(!shipCountry&&d&&d.country){
-      if(validCountry(d.country)){shipSel.value=d.country;shipCountry=d.country;if(d.available!==undefined)keep([d.country,o.size,o.count].join('|'),d)}
-      else if(d.error)detectNote=d.error;
-    }
-  }catch(e){}
-  detecting=false;estKey='~';fetchEstimate();
-}
-// making time: Canada and the US 7–10 business days, other countries up to 14
-function renderMakeTime(){
-  $('review-time').textContent='Handcrafted to order · '+(!shipCountry?'made and shipped within 7–10 business days (up to 14 outside Canada and the US)'
-    :shipCountry==='CA'||shipCountry==='US'?'made and shipped within 7–10 business days':'made and shipped in up to 14 business days');
-}
-function renderShip(){
-  try{renderMakeTime()}catch(e){}
-  const d=designData(),items=orderItems(),many=items.length>1;
-  const set=(id,text)=>{const e=$(id);if(e)e.textContent=text};
-  let line='',bar='';
-  $('preview-ship').closest('.dz-ship').hidden=!items.length;
-  if(!items.length||isVision(d)){set('preview-ship','');set('order-bar-ship','');return}
-  const forOrder=many?' for your '+items.length+' journals':'';
-  if(!shipCountry){line=detecting?'Checking shipping…':(detectNote?detectNote+' ':'')+'Choose your country to see shipping.';bar='+ shipping'}
-  else if(!est){line='Checking shipping to '+countryLabel()+'…';bar='+ shipping'}
-  else if(!est.available){line=est.error||(est.offline?'We couldn’t check shipping just now. You’ll see it at checkout.':'Shipping to '+countryLabel()+' is confirmed at checkout.');bar='+ shipping'}
-  else if(est.approx){line='+ tracked shipping to '+countryLabel()+': about '+fmt(est.total)+' CAD'+forOrder+', confirmed at checkout';bar='+ about '+fmt(est.total)+' shipping'}
-  else if(est.duties){line='+ shipping to '+countryLabel()+': '+fmt(est.shipping)+' CAD + '+fmt(est.duties)+' CAD duties'+forOrder+' (prepaid, so no fees at delivery)';bar='+ '+fmt(est.total)+' shipping & duties'}
-  else{line='+ shipping to '+countryLabel()+': '+fmt(est.shipping)+' CAD'+forOrder;bar='+ '+fmt(est.shipping)+' shipping'}
-  set('preview-ship',line);set('order-bar-ship',bar);
-}
-shipSel.addEventListener('change',()=>{shipCountry=shipSel.value;detectNote='';try{shipCountry?localStorage.setItem(SHIP_KEY,shipCountry):localStorage.removeItem(SHIP_KEY)}catch(e){}estKey='~';fetchEstimate()});
+// ---- shipping is shown in the bag only (Faysol, Dec 12). A country already picked there goes along with an emailed design.
+const shipCountry=(()=>{try{return localStorage.getItem('kass-ship-country')||''}catch(e){return ''}})();
 
 // ---- "Not ready yet? Email me my design": saves it (with anything already in the bag) and emails a link back
 const ed={link:$('review-email-link'),form:$('email-design-form'),input:$('email-design-input'),status:$('email-design-status')};
@@ -805,7 +733,6 @@ const page=document.body.dataset.view;document.querySelectorAll('nav [data-page]
 ready=true;
 render();
 renderBanner();
-detectCountry();
 funnel('design_view');
 track('view_configurator');
 refreshStock(()=>{checkStock();render()});
