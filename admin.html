@@ -2033,6 +2033,9 @@
                 const bfBadge = order.bf_sets && order.bf_sets.length
                     ? `<span title="${esc(order.bf_sets.map(x => x.name).join(', '))}" style="display:inline-block; margin-left:0.4rem; padding:0.15rem 0.5rem; background:#8f1d2b; color:#fff; border-radius:3px; font-size:0.65rem; font-weight:500; letter-spacing:0.05em;">BLACK FRIDAY</span>`
                     : '';
+                const pickupBadge = order.metadata && order.metadata.delivery === 'pickup'
+                    ? `<span title="Free local pickup — Ottawa/Gatineau. Arrange a time with the customer." style="display:inline-block; margin-left:0.4rem; padding:0.15rem 0.5rem; background:#166534; color:#fff; border-radius:3px; font-size:0.65rem; font-weight:500; letter-spacing:0.05em;">LOCAL PICKUP</span>`
+                    : '';
                 const journals = order.journals && order.journals.length
                     ? order.journals
                     : [{ size: order.metadata.size, leather: order.metadata.leather }];
@@ -2047,7 +2050,7 @@
                 <tr onclick="viewOrder('${order.id}')" class="${selectedOrderIds.has(order.id) ? 'is-selected' : ''}">
                     <td class="select-cell" onclick="event.stopPropagation()"><input type="checkbox" ${selectedOrderIds.has(order.id) ? 'checked' : ''} onchange="toggleOrderSelect('${order.id}', this.checked)" aria-label="Select order"></td>
                     <td>${date}</td>
-                    <td>${esc(order.customer_name)}${manualBadge}${bfBadge}<br><small style="color:var(--text-light);">${esc(order.customer_email || (order.is_manual ? '(manual order)' : ''))}</small></td>
+                    <td>${esc(order.customer_name)}${manualBadge}${bfBadge}${pickupBadge}<br><small style="color:var(--text-light);">${esc(order.customer_email || (order.is_manual ? '(manual order)' : ''))}</small></td>
                     <td>${col('size')}</td>
                     <td>${col('leather')}</td>
                     <td>${col('string_colour')}</td>
@@ -2428,7 +2431,10 @@
 
                 // Shipping address — handle multiple Stripe field formats
                 const sa = order.shipping_address;
-                if (sa && sa.address) {
+                const pickupOrder = (order.metadata || {}).delivery === 'pickup';
+                if (pickupOrder) {
+                    document.getElementById('shippingAddress').textContent = 'Free local pickup — Ottawa/Gatineau\nNo shipping. Contact the customer to arrange a pickup date and time.';
+                } else if (sa && sa.address) {
                     const addr = sa.address;
                     const parts = [
                         sa.name || '',
@@ -2513,6 +2519,12 @@
                     document.getElementById('getRatesBtn').style.display = '';
                     document.getElementById('localPickupBtn').style.display = '';
                     renderExistingLabel(ff);
+                } else if (pickupOrder) {
+                    document.getElementById('localPickupConfirm').innerHTML = '<span style="font-weight: 600; color: #166534;">Customer chose free local pickup</span> — No shipping label needed. Arrange a pickup date and time, then click “Mark as Local Pickup” once it’s collected (that sends the review request).';
+                    document.getElementById('localPickupConfirm').style.display = 'block';
+                    document.getElementById('getRatesBtn').style.display = 'none';
+                    document.getElementById('localPickupBtn').style.display = '';
+                    document.getElementById('existingLabelInfo').style.display = 'none';
                 } else {
                     document.getElementById('localPickupConfirm').style.display = 'none';
                     document.getElementById('getRatesBtn').style.display = '';
@@ -3939,7 +3951,7 @@
                 const c = r.checkout;
                 html += `<div class="req-section"><h3>Checkout</h3><p style="margin:0">Started checkout on ${new Date(c.startedAt).toLocaleString()}${(c.count || 1) > 1 ? ` for ${c.count} journals` : ''} for <strong>$${Number(c.total).toFixed(2)} CAD</strong> (shipping $${Number(c.shipping).toFixed(2)}${c.duties ? ', duties $' + Number(c.duties).toFixed(2) : ''}) but hasn’t paid yet.</p></div>`;
             }
-            html += `<div class="req-section"><h3>Customer</h3><div class="detail-grid">${reqCard('Name', d.name)}${reqCard('Email', d.email)}${reqCard('Phone', d.phone || 'Not provided')}${reqCard('Shipping address', address)}</div></div>`;
+            html += `<div class="req-section"><h3>Customer</h3><div class="detail-grid">${reqCard('Name', d.name)}${reqCard('Email', d.email)}${reqCard('Phone', d.phone || 'Not provided')}${d.delivery === 'pickup' ? reqCard('Delivery', 'Free local pickup — Ottawa/Gatineau') : reqCard('Shipping address', address)}</div></div>`;
             html += `<div class="req-section"><h3>Journal</h3><div class="detail-grid">${reqCard('Size', d.size + (d.custom ? ' custom' : ''))}${reqCard('Leather', d.leather)}${reqCard('Elastic', d.elastic)}${reqCard('Eyelets', d.eyelet)}${reqCard('Embossed initials', d.embossed || 'None')}</div></div>`;
             if (d.customizations && d.customizations.length) {
                 html += `<div class="req-section"><h3>Customizations</h3><div class="detail-grid">` + d.customizations.map(c => reqCard(CUSTOM_TITLES[c.type] || c.type,
