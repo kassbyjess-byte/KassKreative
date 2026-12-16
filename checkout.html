@@ -154,7 +154,7 @@ const gaItems=list=>[...regular(list).map(gaItem),...setsIn(list).map(g=>({item_
 const earlyCode=()=>{try{return localStorage.getItem('kass-bf-early')||''}catch(e){return ''}};
 const strip=j=>{const {id,...rest}=j;return rest};
 const TITLES={embroidery:'Embroidered initial',lace:'Laced spine',stipple:'Hand-stippled initial',wavy:'The wave journal',other:'Tell me your vision'};
-const surface=n=>'assets/leathers/'+(n==='Cognac'?'tan':String(n).toLowerCase())+'-surface.webp';
+const surface=n=>'assets/leathers/'+(n==='Cognac'?'tan':n==='Deer print'?'deer':String(n).toLowerCase())+'-surface.webp';
 const q=new URLSearchParams(location.search);
 const newId=()=>{try{return crypto.randomUUID().slice(0,8)}catch(e){return Math.random().toString(36).slice(2,10)}};
 const BAG_ID='kass-bag-id';
@@ -181,6 +181,8 @@ function itemProblem(j){
   if(off)return off.type==='other'?'Sorry, “Tell me your vision” requests aren’t available right now. Please edit this journal and choose another design.'
     :'Sorry, '+(OFF_NAMES[off.type]||off.type)+' isn’t available right now. Please edit this journal and choose another design.';
   const gone=(stock.soldOutSizes||{})[j.leather]||[];
+  if(j.leather==='Deer print'){if((stock.soldOut||[]).includes(j.leather))return 'Sorry, the deer print journals have sold out. Please remove it from your bag.';
+    return gone.includes(j.size)?'Sorry, the deer print '+j.size+' has sold out. Please remove it from your bag or choose the other size.':''}
   if((stock.soldOut||[]).includes(j.leather))return 'Sorry, '+j.leather+' has sold out. Please edit this journal and choose another leather.';
   if(gone.includes(j.size))return 'Sorry, '+j.leather+' has sold out in '+j.size+'. Please edit this journal and choose another leather or size.';
   const charm=(j.charms||[]).find(c=>(stock.charmsSoldOut||[]).includes(c.id));
@@ -234,7 +236,7 @@ function renderBag(){
     if(prob){const p=document.createElement('p');p.className='bag-problem';p.setAttribute('role','alert');p.textContent=prob;info.append(p)}
     if(isVision(j)){const p=document.createElement('p');p.className='bag-vision';p.textContent='Sent to Jessica as a request. She’ll email you to confirm the design and price before you pay.';info.append(p)}
     const acts=document.createElement('div');acts.className='bag-actions';
-    const edit=document.createElement('a');edit.className='textbutton';edit.href='/design?edit='+encodeURIComponent(j.id);edit.textContent='Edit';edit.setAttribute('aria-label','Edit journal '+(i+1));
+    const edit=document.createElement('a');edit.className='textbutton';edit.href=(j.leather==='Deer print'?'/deer-print':'/design')+'?edit='+encodeURIComponent(j.id);edit.textContent='Edit';edit.setAttribute('aria-label','Edit journal '+(i+1));
     const rm=document.createElement('button');rm.type='button';rm.className='textbutton';rm.textContent='Remove';rm.setAttribute('aria-label','Remove journal '+(i+1));
     rm.onclick=()=>{undo={items:[j],at:i};bag.splice(i,1);saveBag(bag);track('remove_from_cart',{currency:'CAD',items:[gaItem(j)]});refresh(true)};
     acts.append(edit,rm);info.append(acts);

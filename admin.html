@@ -943,6 +943,9 @@
         .stock-save-status.ok { color: var(--green); }
         .stock-save-status.error { color: var(--red); }
         .stock-group { margin-bottom: 1.75rem; }
+        .deer-link-note { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.7; color: var(--text-light, #7a6f66); }
+        .deer-link-note a { color: var(--chocolate); word-break: break-all; text-decoration: underline; }
+        .deer-link-note .btn { margin-left: 0.4rem; }
         .stock-group h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 500; color: var(--chocolate); margin-bottom: 0.75rem; }
         .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
         .stock-item { display: flex; align-items: center; gap: 0.85rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.9rem 0.6rem 0.6rem; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
@@ -4531,9 +4534,15 @@
             { name: 'Textured', leathers: ['Anthracite', 'Burgundy', 'Emerald', 'Rust', 'Sky', 'Tiffany'] },
             { name: 'Pull-up', leathers: ['Charcoal', 'Coffee', 'Olive'] },
             { name: 'Smooth', leathers: ['Aubergine', 'Chocolate', 'Cognac', 'Forest', 'Onyx', 'Scarlett'] },
+            { name: 'Private pre-order', leathers: ['Deer print'], deer: true },
         ];
         const STOCK_SIZES = ['A5', 'A6'];
-        const STOCK_PHOTO = { Cognac: 'tan' };
+        const STOCK_PHOTO = { Cognac: 'tan', 'Deer print': 'deer' };
+        let deerLinkUrl = '';
+        function copyDeerLink(btn) {
+            const done = ok => { btn.textContent = ok ? 'Copied ✓' : 'Select and copy the link'; setTimeout(() => { btn.textContent = 'Copy link'; }, 2000); };
+            try { navigator.clipboard.writeText(deerLinkUrl).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+        }
         const STOCK_CACHE = 'kass_stock_cache';
         // Custom designs that can be switched off (Dec 16, 2026)
         const CUSTOM_SWITCHES = [['embroidery', 'Embroidered initial'], ['lace', 'Laced spine'], ['stipple', 'Hand-stippled initial'], ['wavy', 'The wave journal'], ['other', 'Tell me your vision']];
@@ -4595,6 +4604,7 @@
                 const data = await res.json();
                 if (!res.ok || !data.qty) throw new Error(data.error || 'Please refresh the page');
                 let off = data.switchedOff || [], qty = data.qty;
+                if (data.deerLink) deerLinkUrl = data.deerLink;
                 // A change saved from this browser in the last minute may not have reached every server yet
                 try {
                     const cached = JSON.parse(localStorage.getItem(STOCK_CACHE));
@@ -4664,6 +4674,9 @@
                             </div>`;
                         }).join('')}
                     </div>
+                    ${g.deer ? `<p class="deer-link-note">Only people with this private link can order deer print: <a href="${esc(deerLinkUrl)}" target="_blank" rel="noopener" id="deerLink">${esc(deerLinkUrl || 'Loading…')}</a>
+                        <button type="button" class="btn btn-secondary btn-small" onclick="copyDeerLink(this)">Copy link</button><br>
+                        Switch it off to close pre-orders. A number limits how many can be ordered in that size (it counts down with each paid order).</p>` : ''}
                 </section>`).join('');
         }
 
