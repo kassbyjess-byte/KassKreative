@@ -994,6 +994,16 @@
         .inv-qty.is-zero { border-color: #e3a9a9; color: var(--red); font-weight: 600; }
         .inv-qty.is-bad { border-color: var(--red); background: var(--red-light); }
         .inv-switch { display: flex; justify-content: center; }
+        .custom-switches { background: var(--card); border-radius: 8px; padding: 1rem 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.75rem; }
+        .custom-switches h3 { margin: 0 0 0.25rem; }
+        .custom-switches .page-intro { margin: 0 0 0.85rem; }
+        .custom-switch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.5rem; }
+        .custom-switch { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+        .custom-switch strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+        .custom-switch small { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--green); }
+        .custom-switch.is-out { background: var(--red-light); border-color: #e3c9c9; }
+        .custom-switch.is-out small { color: var(--red); }
+        .stock-section-title { margin: 0 0 0.25rem; }
         @media (max-width: 640px) { .inv-head, .inv-row { grid-template-columns: 1fr 64px 64px 52px; gap: 0.5rem; } .inv-leather img { width: 36px; height: 36px; } }
         .charm-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
         .charm-filters input, .charm-filters select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 0.85rem; background: #fff; }
@@ -1700,6 +1710,13 @@
                 <!-- LEATHER STOCK PAGE -->
                 <div id="stockPage" class="page">
                     <h2>Inventory</h2>
+                    <div class="custom-switches" id="customSwitches">
+                        <h3>Custom designs</h3>
+                        <p class="page-intro">Switch off a custom design you can’t make right now. The website shows it as “Not available right now” and customers can’t choose it; journals already in a bag with it are asked to change it. Switch it back on when you can make it again. Changes save automatically.</p>
+                        <div id="customSwitchList" class="custom-switch-list">Loading…</div>
+                        <div id="customSaveStatus" class="stock-save-status" aria-live="polite"></div>
+                    </div>
+                    <h3 class="stock-section-title">Leathers</h3>
                     <p class="page-intro">Type how many journals you can make in each size. Every paid website order takes one off automatically. At <strong>0</strong>, that size shows “Sold out” on the website and customers can’t choose it. Leave a box <strong>blank</strong> if you don’t want to count that size. The switch turns the whole leather off. Changes save automatically and reach the website within about a minute.</p>
                     <div class="stock-summary">
                         <div id="stockSummary">Loading…</div>
@@ -4518,6 +4535,51 @@
         const STOCK_SIZES = ['A5', 'A6'];
         const STOCK_PHOTO = { Cognac: 'tan' };
         const STOCK_CACHE = 'kass_stock_cache';
+        // Custom designs that can be switched off (Dec 16, 2026)
+        const CUSTOM_SWITCHES = [['embroidery', 'Embroidered initial'], ['lace', 'Laced spine'], ['stipple', 'Hand-stippled initial'], ['wavy', 'The wave journal'], ['other', 'Tell me your vision']];
+        const CUSTOM_CACHE = 'kass_custom_cache';
+        let customsOff = new Set(), customSaving = false, customDirty = false;
+        function renderCustomSwitches() {
+            const list = document.getElementById('customSwitchList');
+            if (!list) return;
+            list.innerHTML = CUSTOM_SWITCHES.map(([k, label]) => {
+                const on = !customsOff.has(k);
+                return `<label class="custom-switch${on ? '' : ' is-out'}" data-custom-card="${k}"><span><strong>${label}</strong><small>${on ? 'Offered on the website' : 'Off · “Not available right now”'}</small></span>
+                    <input type="checkbox" class="stock-switch" role="switch" data-custom-design="${k}" ${on ? 'checked' : ''} onchange="toggleCustomDesign('${k}', this.checked)" aria-label="${label} offered on the website"></label>`;
+            }).join('');
+        }
+        function toggleCustomDesign(k, on) {
+            if (on) customsOff.delete(k); else customsOff.add(k);
+            renderCustomSwitches();
+            saveCustomDesigns();
+        }
+        async function saveCustomDesigns() {
+            customDirty = true;
+            if (customSaving) return;
+            customSaving = true;
+            const status = document.getElementById('customSaveStatus');
+            let failed = false;
+            try {
+                while (customDirty) {
+                    customDirty = false;
+                    status.textContent = 'Saving…';
+                    status.className = 'stock-save-status';
+                    const res = await apiFetch('/api/stock', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customsOff: [...customsOff] }) });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Could not save');
+                    try { localStorage.setItem(CUSTOM_CACHE, JSON.stringify({ customsOff: data.customsOff, updatedAt: data.updatedAt })); } catch (e) {}
+                }
+                status.textContent = `Saved at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. The website updates within about a minute.`;
+                status.className = 'stock-save-status ok';
+            } catch (err) {
+                failed = true;
+                customDirty = false;
+                if (err.message !== 'Signed out') { status.textContent = `Not saved: ${err.message}. Please try again.`; status.className = 'stock-save-status error'; }
+            } finally {
+                customSaving = false;
+            }
+            if (failed) loadStock();
+        }
         let stockSoldOut = new Set(), stockQty = {}, stockSaving = false, stockDirty = false, stockSwitchDirty = false;
         const stockQtyDirty = new Set();
         let stockLoaded = false;
@@ -4544,6 +4606,13 @@
                     for (const n of STOCK_GROUPS.flatMap(g => g.leathers)) stockQty[n] = { A5: qty[n]?.A5 ?? null, A6: qty[n]?.A6 ?? null };
                 }
                 stockLoaded = true;
+                let cOff = data.customsOff || [];
+                try {
+                    const cc = JSON.parse(localStorage.getItem(CUSTOM_CACHE));
+                    if (cc && Array.isArray(cc.customsOff) && cc.updatedAt > (data.updatedAt || 0)) cOff = cc.customsOff;
+                } catch (e) {}
+                if (!customSaving && !customDirty) customsOff = new Set(cOff);
+                renderCustomSwitches();
                 renderStock();
             } catch (err) {
                 if (err.message !== 'Signed out') summary.innerHTML = `<span style="color:var(--red);">Could not load inventory: ${esc(err.message)}</span>`;

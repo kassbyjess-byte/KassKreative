@@ -174,8 +174,12 @@ function customLine(c){
   if(c.type==='other'){const n=String(d['other-notes']||'');return t+(n?': “'+(n.length>90?n.slice(0,88)+'…':n)+'”':'')}
   return t;
 }
+const OFF_NAMES={embroidery:'the embroidered initial',lace:'the laced spine',stipple:'the hand-stippled initial',wavy:'the wave journal'};
 function itemProblem(j){
   if(!stock)return '';
+  const off=j.custom?(j.customizations||[]).find(c=>(stock.customsOff||[]).includes(c.type)):null;
+  if(off)return off.type==='other'?'Sorry, “Tell me your vision” requests aren’t available right now. Please edit this journal and choose another design.'
+    :'Sorry, '+(OFF_NAMES[off.type]||off.type)+' isn’t available right now. Please edit this journal and choose another design.';
   const gone=(stock.soldOutSizes||{})[j.leather]||[];
   if((stock.soldOut||[]).includes(j.leather))return 'Sorry, '+j.leather+' has sold out. Please edit this journal and choose another leather.';
   if(gone.includes(j.size))return 'Sorry, '+j.leather+' has sold out in '+j.size+'. Please edit this journal and choose another leather or size.';
@@ -400,7 +404,7 @@ function showEmpty(){
 }
 function updateStock(d){
   if(!d)return;
-  stock={soldOut:d.soldOut||[],soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||(stock&&stock.charmsSoldOut)||[]};
+  stock={soldOut:d.soldOut||[],soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||(stock&&stock.charmsSoldOut)||[],customsOff:d.customsOff||(stock&&stock.customsOff)||[]};
   renderBag();
 }
 
@@ -562,7 +566,7 @@ if(!bag.length){showEmpty();track('view_cart',{currency:'CAD',value:0,items:[]})
 try{const c=JSON.parse(localStorage.getItem('kass-stock'));if(c&&Date.now()-c.at<864e5)updateStock(c)}catch(e){}
 refresh(false);getQuote();detectCountry();funnel('checkout_view');
 track('view_cart',{currency:'CAD',value:subOf(bag.filter(j=>!isVision(j))),items:gaItems(bag)});
-if(window.fetch)fetch(API+'/api/stock',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.soldOut)){try{localStorage.setItem('kass-stock',JSON.stringify({soldOut:d.soldOut,soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||[],at:Date.now()}))}catch(e){}updateStock(d)}}).catch(()=>{});
+if(window.fetch)fetch(API+'/api/stock',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.soldOut)){try{localStorage.setItem('kass-stock',JSON.stringify({soldOut:d.soldOut,soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||[],customsOff:d.customsOff||[],at:Date.now()}))}catch(e){}updateStock(d)}}).catch(()=>{});
 }
 const backId=q.get('bag'),backT=q.get('t');
 if(backId&&backT&&window.fetch){

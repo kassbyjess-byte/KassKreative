@@ -201,6 +201,9 @@ body[data-view=design]{padding-bottom:0!important}
 .dz-option-row input:checked{background:var(--accent);border-color:var(--accent)}
 .dz-option-row input:checked:after{content:'✓';color:#fff;font-size:12px;line-height:1}
 .dz-option.is-locked{opacity:.45}
+.dz-option.is-off{opacity:.55}
+.dz-option.is-off .dz-option-row,.dz-option.is-off input{cursor:not-allowed}
+.dz-option.is-off .dz-option-text::after{content:'Not available right now';display:block;margin-top:2px;font-size:11px;font-weight:600;color:#7a4558}
 .dz-option.is-locked .dz-option-row,.dz-option.is-locked input{cursor:not-allowed}
 .dz-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0 0 14px 52px}
 .dz-fields:empty{display:none}
@@ -351,6 +354,7 @@ body[data-view=design]{padding-bottom:0!important}
 <div class="dz-fold" id="fold-custom">
 <button type="button" class="dz-fold-head" aria-expanded="false" aria-controls="fold-custom-body"><span class="dz-fold-title"><strong>Custom design</strong><small>Embroidery, laced spine and more.</small><small class="dz-fold-picked" id="custom-summary"></small></span><span class="dz-plus" aria-hidden="true"></span></button>
 <div class="dz-fold-body" id="fold-custom-body" hidden>
+<p class="dz-caption stock-note" id="custom-off-note" role="status" hidden></p>
 <p class="dz-custom-price"><strong id="custom-from"></strong> One custom design included. Additional designs +$40 each.</p>
 <div class="dz-option"><label class="dz-option-row"><span class="dz-icon" aria-hidden="true">A</span><span class="dz-option-text"><strong>Embroidered initial</strong><small>Stitched by hand.</small></span><input type="checkbox" data-custom="embroidery"></label>
 <div class="dz-fields" data-custom-fields="embroidery" hidden><label>Initial<select id="embroidery-initial"><option value="">Choose a letter</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select></label><label>Placement<select id="embroidery-placement"><option>Bottom right corner</option><option>Center (front)</option></select></label><label>Stitch colour<select id="embroidery-colour"><option value="">Choose a colour</option><option>Brown</option><option>Cream</option><option>Pink</option><option>Black</option><option>Dark Green</option><option>Baby Blue</option></select></label></div></div>
@@ -401,6 +405,7 @@ const ELASTICS=[...document.querySelectorAll('[data-elastic]')].map(b=>b.dataset
 const EYELETS=['Gold','Silver'];
 const PAGE=location.pathname.replace(/\.html$/,'')||'/design';
 let size='',selected='',elastic='',eyelet='',picked=false,opened=null,ready=false,stockNote='';
+let customsOff=[],customNote=''; // custom designs Jessica has switched off in admin (Dec 16)
 let designSaveReady=false,designTouched=false;
 
 // ---- built-in funnel counter: anonymous step counts (a random id kept for this browser session only)
@@ -410,11 +415,16 @@ const funnel=e=>{if(!FSID)return;const body=JSON.stringify({e,s:FSID}),url=API_B
 // ---- stock (sold-out leathers and sizes come from the admin portal)
 function applyStock(list,bySize){const out=new Set([...(window.KASS_UNAVAILABLE_LEATHERS||[]),...(Array.isArray(list)?list:[])]);const gone=bySize&&typeof bySize==='object'?bySize:{};let changed=false;for(const l of leathers){const sizes=out.has(l.name)?[]:(sizeOnly[l.name]||['A5','A6']).filter(s=>!(gone[l.name]||[]).includes(s));if(sizes.join()!==l.sizes.join()){l.sizes=sizes;changed=true}}return changed}
 function cachedStock(){try{const c=JSON.parse(localStorage.getItem('kass-stock'));if(c&&Array.isArray(c.soldOut)&&Date.now()-c.at<864e5)return c}catch(e){}return {soldOut:[]}}
-function refreshStock(onChange){if(!window.fetch)return;fetch(API_BASE+'/api/stock',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.soldOut))return;try{localStorage.setItem('kass-stock',JSON.stringify({soldOut:d.soldOut,soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||[],at:Date.now()}))}catch(e){}if(window.kassApplyCharmStock)window.kassApplyCharmStock(d.charmsSoldOut||[]);if(applyStock(d.soldOut,d.soldOutSizes))onChange()}).catch(()=>{})}
-(c=>{applyStock(c.soldOut,c.soldOutSizes);if(window.kassApplyCharmStock)window.kassApplyCharmStock(c.charmsSoldOut||[])})(cachedStock());
+function refreshStock(onChange){if(!window.fetch)return;fetch(API_BASE+'/api/stock',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.soldOut))return;try{localStorage.setItem('kass-stock',JSON.stringify({soldOut:d.soldOut,soldOutSizes:d.soldOutSizes||{},charmsSoldOut:d.charmsSoldOut||[],customsOff:d.customsOff||[],at:Date.now()}))}catch(e){}if(window.kassApplyCharmStock)window.kassApplyCharmStock(d.charmsSoldOut||[]);const offNow=Array.isArray(d.customsOff)?d.customsOff:[],offChanged=offNow.join()!==customsOff.join();customsOff=offNow;if(applyStock(d.soldOut,d.soldOutSizes)||offChanged)onChange()}).catch(()=>{})}
+(c=>{applyStock(c.soldOut,c.soldOutSizes);customsOff=Array.isArray(c.customsOff)?c.customsOff:[];if(window.kassApplyCharmStock)window.kassApplyCharmStock(c.charmsSoldOut||[])})(cachedStock());
 const leatherOf=name=>leathers.find(l=>l.name===name);
 // a chosen leather (or size) that has since sold out is let go, with a note
 function checkStock(){
+  // a custom design that has been switched off comes off the design, with a note
+  const gone=customBoxes().filter(x=>x.checked&&customsOff.includes(x.dataset.custom));
+  if(gone.length){gone.forEach(x=>{x.checked=false});const t=gone.map(x=>customTitles[x.dataset.custom]||x.dataset.custom);
+    customNote=t.join(' and ')+(t.length>1?' aren’t':' isn’t')+' available right now, so we’ve taken '+(t.length>1?'them':'it')+' off your design.';
+    try{setFold($('fold-custom'),true)}catch(e){}}
   const l=selected&&leatherOf(selected);
   if(l&&!l.sizes.length){stockNote=selected+' has just sold out. Please choose another leather.';selected='';return}
   if(l&&size&&!l.sizes.includes(size)){stockNote=selected+' is now available in '+l.sizes.join(' and ')+' only. Please choose that size.';size=''}
@@ -482,7 +492,7 @@ function syncLace(){
   if($('lace-note'))$('lace-note').hidden=!lace;
 }
 $('lace-material').addEventListener('change',()=>{syncLace();sync()});
-customBoxes().forEach(x=>x.addEventListener('change',()=>{if(x.checked&&x.dataset.custom!=='other'&&pricedCount()>MAX_DESIGNS){x.checked=false}if(x.checked)track('select_custom',{type:x.dataset.custom});sync()}));
+customBoxes().forEach(x=>x.addEventListener('change',()=>{customNote='';if(x.checked&&x.dataset.custom!=='other'&&pricedCount()>MAX_DESIGNS){x.checked=false}if(x.checked)track('select_custom',{type:x.dataset.custom});sync()}));
 document.querySelectorAll('[data-custom-fields] input:not([type=file]),[data-custom-fields] select,[data-custom-fields] textarea').forEach(f=>{f.addEventListener('input',sync);f.addEventListener('change',sync)});
 document.querySelectorAll('[data-custom-fields] select').forEach(s=>{if(s.selectedIndex<0)s.selectedIndex=0});
 // charms: lowest price for the heading
@@ -530,11 +540,13 @@ function sync(){
   // custom designs: up to 3 (plus "Tell me your vision", which is a request)
   const n=pricedCount();
   customBoxes().forEach(x=>{const row=x.closest('.dz-option'),box=document.querySelector('[data-custom-fields="'+x.dataset.custom+'"]');
-    const lock=x.dataset.custom!=='other'&&!x.checked&&n>=MAX_DESIGNS;x.disabled=lock;row.classList.toggle('is-locked',lock);row.classList.toggle('is-on',x.checked);if(box)box.hidden=!x.checked});
+    const off=customsOff.includes(x.dataset.custom),lock=!off&&x.dataset.custom!=='other'&&!x.checked&&n>=MAX_DESIGNS;x.disabled=lock||off;row.classList.toggle('is-locked',lock);row.classList.toggle('is-off',off);row.classList.toggle('is-on',x.checked);if(box)box.hidden=!x.checked});
+  $('custom-off-note').textContent=customNote;$('custom-off-note').hidden=!customNote;
+  const allOff=customBoxes().every(x=>customsOff.includes(x.dataset.custom));
   $('custom-limit').hidden=n<MAX_DESIGNS;
   const from='Custom journals from $'+(size?CUSTOM[size]:CUSTOM.A6)+' CAD';
   $('custom-from').textContent=from+'.';
-  $('custom-summary').textContent=!names.length?from:names.join(', ')+(vision?' · price confirmed by email':' · +$'+(UPGRADE+EXTRA*Math.max(0,d.customizations.length-1))+' CAD');
+  $('custom-summary').textContent=!names.length?(allOff?'Not available right now':from):names.join(', ')+(vision?' · price confirmed by email':' · +$'+(UPGRADE+EXTRA*Math.max(0,d.customizations.length-1))+' CAD');
   $('emboss-summary').textContent=embossOn()?(d.embossed?'Initials: '+d.embossed:'Add your initials'):'';
   $('emboss-count').textContent=$('emboss-initials').value.length+'/4 letters';
   $('charms-summary').textContent=d.charms.length?plural(d.charms.length,'charm')+' · +$'+ct+' CAD':'';
