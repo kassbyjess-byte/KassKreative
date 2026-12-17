@@ -182,7 +182,7 @@ function itemProblem(j){
     :'Sorry, '+(OFF_NAMES[off.type]||off.type)+' isn’t available right now. Please edit this journal and choose another design.';
   const gone=(stock.soldOutSizes||{})[j.leather]||[];
   if(j.leather==='Deer print'){if((stock.soldOut||[]).includes(j.leather))return 'Sorry, the deer print journals have sold out. Please remove it from your bag.';
-    return gone.includes(j.size)?'Sorry, the deer print '+j.size+' has sold out. Please remove it from your bag or choose the other size.':''}
+    if(gone.includes(j.size))return 'Sorry, the deer print '+j.size+' has sold out. Please remove it from your bag or choose the other size.'}
   if((stock.soldOut||[]).includes(j.leather))return 'Sorry, '+j.leather+' has sold out. Please edit this journal and choose another leather.';
   if(gone.includes(j.size))return 'Sorry, '+j.leather+' has sold out in '+j.size+'. Please edit this journal and choose another leather or size.';
   const charm=(j.charms||[]).find(c=>(stock.charmsSoldOut||[]).includes(c.id));

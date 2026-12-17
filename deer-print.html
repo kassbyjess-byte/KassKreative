@@ -177,7 +177,44 @@ body[data-view=journals] #journals h1{font-family:Arial,Helvetica,sans-serif;fon
 .deer-sum{font-size:14px;text-align:center}
 .deer-bar{gap:8px}
 .deer-bar .button{padding:15px 18px;font-size:13px}
-}</style></head><body data-view="deer-print">
+}
+.deer .dz-caption{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.deer .dz-fold{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.deer .dz-fold.has-picks{border-color:#b1c5d2}
+.deer .dz-fold-head{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.deer .dz-fold-title{display:flex;flex-direction:column;gap:2px}
+.deer .dz-fold-title strong{font-size:14px;font-weight:600}
+.deer .dz-fold-title small{font-size:12px;color:var(--muted);line-height:1.4}
+.deer .dz-fold-title .dz-fold-picked{color:var(--accent)}
+.deer .dz-fold-picked:empty{display:none}
+.deer .dz-plus{position:relative;flex:none;width:14px;height:14px}
+.deer .dz-plus:before,.deer .dz-plus:after{content:'';position:absolute;left:0;right:0;top:6px;height:1.5px;background:var(--ink)}
+.deer .dz-plus:after{transform:rotate(90deg);transition:transform .2s}
+.deer .dz-fold.is-open .dz-plus:after{transform:rotate(0)}
+.deer .dz-fold-body{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.deer .dz-fold-body[hidden]{display:none}
+.deer .dz-charm-filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.deer .charm-chips{display:flex;gap:6px}
+.deer .charm-chips button{padding:6px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-size:12px;cursor:pointer}
+.deer .charm-chips button[aria-pressed=true]{background:var(--studio-mist,#e4ecf1);border-color:#b1c5d2;color:#344f62}
+.deer #charm-demo-filters .charm-price{flex:0 1 auto;min-width:0;font-size:12px}
+.deer #charm-demo-filters .charm-price select{display:inline-block;width:auto;margin:0 0 0 6px;padding:5px 8px;border:1px solid var(--line);background:#fff;font-size:12px}
+.deer .dz-charms .charm-demo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0}
+.deer .dz-charms .charm-demo-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-align:left;overflow:hidden;cursor:pointer}
+.deer .dz-charms .charm-demo-card.is-selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.deer .dz-charms .charm-demo-card.is-selected:after{content:'✓';position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.deer .dz-charms .charm-demo-card.is-soldout{cursor:not-allowed}
+.deer .dz-charms .charm-demo-photo{display:block;width:100%;height:0;padding-top:100%;aspect-ratio:auto}
+.deer .dz-charms .charm-demo-info{display:block;padding:6px 7px 8px}
+.deer .dz-charms .charm-demo-info>span{display:block}
+.deer .dz-charms .charm-demo-code{margin:0;font-size:9px;font-weight:600;letter-spacing:.06em;color:var(--accent)}
+.deer .dz-charms .charm-demo-name{font-size:11px;line-height:1.25;min-height:2.5em}
+.deer .dz-charms .charm-demo-price{font-size:11px;color:var(--muted)}
+.deer .dz-more{display:block;margin:12px auto 0;font-size:12px}
+.deer .dz-charms .charm-demo-selection{margin:14px 0 4px}
+.deer .dz-charms #charm-demo-favourites .subtle{margin:0;font-size:12px;color:var(--muted)}
+.deer .dz-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:800px){.deer .dz-charms .charm-demo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head><body data-view="deer-print">
 <div class="notice">Handmade in Canada · Shipping worldwide · Secure checkout</div>
 <header class="centered-header"><nav class="nav-left" aria-label="Shop"><a data-page="home" href="/">Home</a><a data-page="journals" href="/journals">The Journals</a><a data-page="leathers" href="/leathers">The Leathers</a><a data-page="design" href="/design">Design Your Journal</a></nav><a class="logo" href="/" aria-label="KASS home"><img src="assets/kass-logo.svg" alt="KASS"></a><nav class="nav-right" aria-label="About and help"><a data-page="story" href="/story">Our Story</a><a data-page="care" href="/care">FAQ & Care</a><a data-page="reviews" href="/reviews">Customer Reviews</a></nav></header>
 <main class="deer" id="deer">
@@ -229,6 +266,21 @@ body[data-view=journals] #journals h1{font-family:Arial,Helvetica,sans-serif;fon
       </div>
     </section>
 
+    <section class="deer-step" id="step-charms" aria-labelledby="h-charms">
+      <div class="dz-step-head"><h3 id="h-charms"><span class="dz-num">03</span>Add a charm</h3><span class="dz-picked">Optional</span></div>
+      <div class="dz-fold" id="fold-charms">
+        <button type="button" class="dz-fold-head" aria-expanded="false" aria-controls="fold-charms-body"><span class="dz-fold-title"><strong>Charms</strong><small id="charms-from">Personalize your journal with charms · From $15</small><small class="dz-fold-picked" id="charms-summary"></small></span><span class="dz-plus" aria-hidden="true"></span></button>
+        <div class="dz-fold-body dz-charms" id="fold-charms-body" hidden>
+          <p class="dz-caption">18K gold-plated and stainless steel charms. Tap a charm to add it.</p>
+          <div id="charm-demo-filters" class="dz-charm-filters"></div>
+          <div id="charm-demo-grid" class="charm-demo-grid"></div>
+          <button type="button" class="textbutton dz-more" id="charm-demo-more" hidden>Show all charms</button>
+          <div id="charm-demo-favourites"></div>
+          <p id="charm-demo-live" class="dz-sr" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <div class="deer-preorder" role="note">
       <strong>Pre-order information</strong>
       <p>Pre-order quantities are limited. Please allow a minimum of 3 weeks before your journal is ready to ship or collect. Each journal will be handcrafted once the hide arrives.</p>
@@ -244,7 +296,7 @@ body[data-view=journals] #journals h1{font-family:Arial,Helvetica,sans-serif;fon
 </main><footer class="editorial-footer"><div class="footer-columns"><section class="studio-footer-signup signed-envelope-signup"><img class="footer-signed-envelope" src="assets/footer-envelope-blank-transparent.webp" alt="An open cream envelope scattered with purple stars and a blank insert" width="520" height="596" loading="lazy"><div class="footer-signup-content"><h3 class="footer-lettering"><img src="assets/footer-lettering-transparent.webp" alt="little notes from kass" width="706" height="148" loading="lazy"></h3><p class="footer-signup-copy">I'd like to receive emails about new collections, little updates and first dibs on what's coming.</p><form class="studio-newsletter-form" data-source="footer" data-consent="submit"><label class="artwork-sr-only" for="footer-email">Your email address</label><input id="footer-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required maxlength="254"><label class="newsletter-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><button class="button primary" type="submit">Count me in ♡</button><p class="newsletter-status" role="status" aria-live="polite"></p><p class="newsletter-fineprint"><em>Just the occasional little note. Unsubscribe anytime.</em></p></form></div></section><nav class="footer-links" aria-label="Find your KASS"><h3>Find your KASS</h3><a href="/journals">All our journals</a><a href="/leathers">The leathers</a><a href="/design">Design your journal</a><a href="/reviews">Customer reviews</a></nav><nav class="footer-links" aria-label="Around the studio"><h3>Around the studio</h3><a href="/story">A note from Jessica</a><a href="https://www.instagram.com/kasskreative/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@kasskreative" target="_blank" rel="noopener">TikTok</a></nav><nav class="footer-links" aria-label="Here to help"><h3>Here to help</h3><a href="/care">FAQ &amp; care</a><a href="/care#policies">Shipping &amp; returns</a><a href="/care#policies">Returns &amp; cancellations</a><a href="/privacy">Privacy policy</a><a href="mailto:kassbyjess@gmail.com">Say hello ♡</a></nav></div></footer>
 
 
-<script>const page=document.body.dataset.view;document.querySelectorAll('nav [data-page]').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page')});</script><script src="assets/journal-preview.js"></script><script>/* Deer print pre-orders (Dec 16, 2026): private link only (kasskreative.com/deer-print?access=…).
+<script>const page=document.body.dataset.view;document.querySelectorAll('nav [data-page]').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page')});</script><script src="assets/journal-preview.js"></script><script src="assets/charm-demo.js"></script><script>/* Deer print pre-orders (Dec 16, 2026): private link only (kasskreative.com/deer-print?access=…).
    Choose the size, elastic and eyelets, then the journal goes in the bag with the access code.
    The Worker checks the code, the price and what's left again at checkout. */
 (()=>{
@@ -261,13 +313,16 @@ const loadBag=()=>{try{const b=JSON.parse(localStorage.getItem(BAG));if(b&&Array
 const saveBag=items=>{try{items.length?localStorage.setItem(BAG,JSON.stringify({v:1,at:Date.now(),items})):localStorage.removeItem(BAG)}catch(e){}};
 const newId=()=>{try{return crypto.randomUUID().slice(0,8)}catch(e){return Math.random().toString(36).slice(2,10)}};
 const ELASTICS=[...document.querySelectorAll('[data-elastic]')].map(b=>b.dataset.elastic);
-const gaItem=j=>({item_id:j.size+'-deer',item_name:j.size+' deer print journal',item_variant:LEATHER,price:PRICES[j.size],quantity:1});
+const charmsNow=()=>typeof window.kassSelectedCharms==='function'?window.kassSelectedCharms():[];
+const charmTotal=list=>(list||[]).reduce((t,c)=>t+c.price*(c.quantity||1),0);
+const gaItem=j=>({item_id:j.size+'-deer',item_name:j.size+' deer print journal',item_variant:LEATHER,price:PRICES[j.size]+charmTotal(j.charms),quantity:1});
 
 let size='',elastic='',eyelet='',soldOutSizes=[],closed=false,left={};
 const editing=loadBag().find(j=>j.id===q.get('edit')&&j.leather===LEATHER)||null;
 if(editing){
   size=PRICES[editing.size]?editing.size:'';elastic=ELASTICS.includes(editing.elastic)?editing.elastic:'';eyelet=['Gold','Silver'].includes(editing.eyelet)?editing.eyelet:'';
   $('deer-add').textContent='Update bag';
+  window.kassPendingCharms=(editing.charms||[]).map(c=>c.id); // charm-demo.js picks these up when it starts
 }
 
 let previewSig='';
@@ -280,7 +335,10 @@ function render(){
   document.querySelectorAll('[data-elastic]').forEach(b=>{const on=b.dataset.elastic===elastic;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
   document.querySelectorAll('[data-eyelet]').forEach(b=>{const on=b.dataset.eyelet===eyelet;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});
   $('elastic-picked').textContent=elastic;$('eyelet-picked').textContent=eyelet;
-  $('deer-sum').textContent=size?size+' deer print journal · $'+PRICES[size]+' CAD':'From $128 CAD';
+  const ch=charmsNow(),ct=charmTotal(ch),plural=n=>n+' charm'+(n>1?'s':'');
+  $('deer-sum').textContent=size?size+' deer print journal'+(ch.length?' + '+plural(ch.length):'')+' · $'+(PRICES[size]+ct)+' CAD':'From $128 CAD'+(ch.length?' + '+plural(ch.length)+' ($'+ct+')':'');
+  $('charms-summary').textContent=ch.length?plural(ch.length)+' · +$'+ct+' CAD':'';
+  $('fold-charms').classList.toggle('has-picks',ch.length>0);
   $('deer-add').disabled=closed;
   const sig=[size,elastic,eyelet].join('|');
   if(sig!==previewSig&&window.KassJournalPreview){previewSig=sig;try{$('deer-preview').innerHTML=KassJournalPreview.render({size:size||'A5',leather:LEATHER,elastic,eyelet,surface:SURFACE})}catch(e){}}
@@ -302,16 +360,27 @@ $('deer-add').addEventListener('click',()=>{
   if(!elastic)return fail('Choose your elastic colour.','string-options');
   if(!eyelet)return fail('Choose your eyelet finish.','eyelet-options');
   const items=loadBag();
-  const j={id:editing?editing.id:newId(),size,leather:LEATHER,elastic,eyelet,embossed:'',custom:false,customizations:[],charms:[],charmInterested:false,access:CODE};
+  const j={id:editing?editing.id:newId(),size,leather:LEATHER,elastic,eyelet,embossed:'',custom:false,customizations:[],charms:charmsNow(),charmInterested:false,access:CODE};
   if(editing){const i=items.findIndex(x=>x.id===editing.id);if(i>=0)items[i]=j;else items.push(j)}
   else{
     if(items.filter(x=>!x.set).length>=MAX)return fail('Your bag already has 4 journals, the most for one online order. Please check out first, then add your deer print journal. Ordering more? Email kassbyjess@gmail.com and we’ll put it together with you.');
     items.push(j);
   }
   saveBag(items);
-  track(editing?'update_bag':'add_to_cart',{currency:'CAD',value:PRICES[size],items:[gaItem(j)]});
+  track(editing?'update_bag':'add_to_cart',{currency:'CAD',value:PRICES[size]+charmTotal(j.charms),items:[gaItem(j)]});
   location.href='/checkout';
 });
+
+// Charms: the same picker as the designer (assets/charm-demo.js calls sync() when the choice changes)
+window.sync=render;
+const fold=$('fold-charms'),foldHead=fold.querySelector('.dz-fold-head'),foldBody=$('fold-charms-body');
+const openFold=open=>{foldBody.hidden=!open;foldHead.setAttribute('aria-expanded',String(open));fold.classList.toggle('is-open',open)};
+foldHead.addEventListener('click',()=>{openFold(foldBody.hidden);if(!foldBody.hidden)track('open_charms',{page:'deer-print'})});
+if(editing&&(editing.charms||[]).length)openFold(true);
+try{const p=(window.KASS_CHARM_CATALOG||[]).map(c=>c.price).filter(Number.isFinite);if(p.length)$('charms-from').textContent='Personalize your journal with charms · From $'+Math.min(...p)}catch(e){}
+const charmStock=ids=>{if(typeof window.kassApplyCharmStock==='function'&&window.kassApplyCharmStock(ids||[]).length)render()};
+try{const c=JSON.parse(localStorage.getItem('kass-stock'));if(c&&Date.now()-c.at<864e5)document.addEventListener('DOMContentLoaded',()=>charmStock(c.charmsSoldOut))}catch(e){}
+if(window.fetch)fetch(API+'/api/stock',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.charmsSoldOut))charmStock(d.charmsSoldOut)}).catch(()=>{});
 
 render();
 track('view_item',{currency:'CAD',value:128,items:[{item_id:'deer',item_name:'Deer print journal',item_variant:LEATHER}]});
