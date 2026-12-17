@@ -96,7 +96,7 @@ body[data-view=journals] #journals h1{font:normal clamp(42px,5vw,72px)/1.05 Geor
 .checkout-pay .terms{margin:18px 0 0}#terms-block[hidden],#pay-block[hidden],.request-block[hidden]{display:none}
 .checkout-pay #form-error{margin:12px 0 0}
 .pay-button{display:block;width:100%;margin-top:16px;padding:15px 21px!important;font-size:13px!important}.pay-button:disabled{opacity:.6;cursor:progress}
-.pay-note{text-align:center;margin:10px 0 0;line-height:1.6}.make-time{text-align:center;margin:8px 0 0}
+.pay-note{text-align:center;margin:10px 0 0;line-height:1.6}.make-time{text-align:center;margin:8px 0 0}#make-time[hidden]{display:none!important}
 .request-block{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .request-block h3{font:normal 19px Georgia,serif;margin:0 0 6px}.request-block p{margin:0}.request-block .button{display:block;width:100%;margin-top:14px}
 .inspiration-field{margin:14px 0 0;font-size:12px}.inspiration-field[hidden]{display:none}.inspiration-field input{display:block;margin-top:6px;font-size:12px}
@@ -244,6 +244,7 @@ function renderBag(){
   });
   el('add-journal').hidden=regular(bag).length>=MAX;
   el('bag-count').textContent=bag.length?bag.length+' journal'+(bag.length>1?'s':''):'';
+  const mtx=el('make-time');if(mtx)mtx.hidden=bag.some(j=>j.leather==='Deer print'); // deer print: no making-time line (pre-order)
   const n=el('bag-undo');
   if(undo){n.hidden=false;el('bag-undo-text').textContent=undo.items.length>1||undo.items[0].set?'Set removed.':'Journal removed.'}else n.hidden=true;
 }
