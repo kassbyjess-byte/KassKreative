@@ -1299,6 +1299,7 @@
                                             <option value="Tiffany">Tiffany</option>
                                             <option value="Ocean">Ocean</option>
                                             <option value="Cowhide">Cowhide</option>
+                                            <option value="Bambi print">Bambi print</option>
                                         </select>
                                     </div>
                                     <div class="form-group">
@@ -1309,6 +1310,7 @@
                                             <option value="Baby Blue">Baby Blue</option>
                                             <option value="White">White</option>
                                             <option value="Black">Black</option>
+                                            <option value="Brown">Brown</option>
                                             <option value="Burgundy">Burgundy</option>
                                             <option value="Dark Blue">Dark Blue</option>
                                             <option value="Forest">Forest</option>
@@ -2475,8 +2477,8 @@
 
                 const journalSpecs = document.getElementById('journalSpecsContainer');
                 const sizeOptions = ['', 'A5', 'A6', 'Custom A5', 'Custom A6'];
-                const leatherOptions = ['', 'Anthracite', 'Aubergine', 'Burgundy', 'Charcoal', 'Chocolate', 'Coffee', 'Cognac', 'Emerald', 'Forest', 'Olive', 'Onyx', 'Rust', 'Scarlett', 'Sky', 'Tiffany', 'Ocean', 'Cowhide'];
-                const stringOptions = ['', 'Baby Pink', 'Baby Blue', 'White', 'Black', 'Burgundy', 'Dark Blue', 'Forest', 'Red', 'Lilac', 'Gray', 'Yellow'];
+                const leatherOptions = ['', 'Anthracite', 'Aubergine', 'Burgundy', 'Charcoal', 'Chocolate', 'Coffee', 'Cognac', 'Emerald', 'Forest', 'Olive', 'Onyx', 'Rust', 'Scarlett', 'Sky', 'Tiffany', 'Ocean', 'Cowhide', 'Bambi print'];
+                const stringOptions = ['', 'Baby Pink', 'Baby Blue', 'White', 'Black', 'Brown', 'Burgundy', 'Dark Blue', 'Forest', 'Red', 'Lilac', 'Gray', 'Yellow'];
                 const eyeletOptions = ['', 'Gold', 'Silver'];
 
                 function makeSelect(cls, options, selected) {
@@ -2565,8 +2567,8 @@
 
         const JOURNAL_OPTIONS = {
             sizeOptions: ['', 'A5', 'A6', 'Custom A5', 'Custom A6'],
-            leatherOptions: ['', 'Anthracite', 'Aubergine', 'Burgundy', 'Charcoal', 'Chocolate', 'Coffee', 'Cognac', 'Emerald', 'Forest', 'Olive', 'Onyx', 'Rust', 'Scarlett', 'Sky', 'Tiffany', 'Ocean', 'Cowhide'],
-            stringOptions: ['', 'Baby Pink', 'Baby Blue', 'White', 'Black', 'Burgundy', 'Dark Blue', 'Forest', 'Red', 'Lilac', 'Gray', 'Yellow'],
+            leatherOptions: ['', 'Anthracite', 'Aubergine', 'Burgundy', 'Charcoal', 'Chocolate', 'Coffee', 'Cognac', 'Emerald', 'Forest', 'Olive', 'Onyx', 'Rust', 'Scarlett', 'Sky', 'Tiffany', 'Ocean', 'Cowhide', 'Bambi print'],
+            stringOptions: ['', 'Baby Pink', 'Baby Blue', 'White', 'Black', 'Brown', 'Burgundy', 'Dark Blue', 'Forest', 'Red', 'Lilac', 'Gray', 'Yellow'],
             eyeletOptions: ['', 'Gold', 'Silver'],
         };
 
@@ -4534,10 +4536,10 @@
             { name: 'Textured', leathers: ['Anthracite', 'Burgundy', 'Emerald', 'Rust', 'Sky', 'Tiffany'] },
             { name: 'Pull-up', leathers: ['Charcoal', 'Coffee', 'Olive'] },
             { name: 'Smooth', leathers: ['Aubergine', 'Chocolate', 'Cognac', 'Forest', 'Onyx', 'Scarlett'] },
-            { name: 'Private pre-order', leathers: ['Deer print'], deer: true },
+            { name: 'Bambi print · private link', leathers: ['Bambi print'], deer: true },
         ];
         const STOCK_SIZES = ['A5', 'A6'];
-        const STOCK_PHOTO = { Cognac: 'tan', 'Deer print': 'deer' };
+        const STOCK_PHOTO = { Cognac: 'tan', 'Bambi print': 'deer' };
         let deerLinkUrl = '';
         function copyDeerLink(btn) {
             const done = ok => { btn.textContent = ok ? 'Copied ✓' : 'Select and copy the link'; setTimeout(() => { btn.textContent = 'Copy link'; }, 2000); };
@@ -4674,9 +4676,9 @@
                             </div>`;
                         }).join('')}
                     </div>
-                    ${g.deer ? `<p class="deer-link-note">Only people with this private link can order deer print: <a href="${esc(deerLinkUrl)}" target="_blank" rel="noopener" id="deerLink">${esc(deerLinkUrl || 'Loading…')}</a>
+                    ${g.deer ? `<p class="deer-link-note">Only people with this private link can order Bambi print: <a href="${esc(deerLinkUrl)}" target="_blank" rel="noopener" id="deerLink">${esc(deerLinkUrl || 'Loading…')}</a>
                         <button type="button" class="btn btn-secondary btn-small" onclick="copyDeerLink(this)">Copy link</button><br>
-                        Switch it off to close pre-orders. A number limits how many can be ordered in that size (it counts down with each paid order).</p>` : ''}
+                        Switch it off to stop orders. A number limits how many can be ordered in that size (it counts down with each paid order).</p>` : ''}
                 </section>`).join('');
         }
 

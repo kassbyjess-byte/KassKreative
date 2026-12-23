@@ -142,7 +142,9 @@ const el=id=>document.getElementById(id);
 const BAG='kass-bag',MAX=4,MAX_ITEMS=12,CONTACT='kass-checkout-contact';
 const fmt=n=>'$'+(Math.round(Number(n)*100)/100).toFixed(2).replace(/\.00$/,'');
 const track=(n,p)=>{try{if(window.gtag)gtag('event',n,p||{})}catch(e){}};
-const loadBag=()=>{try{const b=JSON.parse(localStorage.getItem(BAG));if(b&&Array.isArray(b.items)&&Date.now()-b.at<30*864e5)return b.items.filter(j=>j&&['A5','A6'].includes(j.size)&&j.leather).slice(0,MAX_ITEMS)}catch(e){}return []};
+const loadBag=()=>{try{const b=JSON.parse(localStorage.getItem(BAG));if(b&&Array.isArray(b.items)&&Date.now()-b.at<30*864e5)return b.items.filter(j=>j&&['A5','A6'].includes(j.size)&&j.leather).slice(0,MAX_ITEMS).map(j=>j.leather==='Deer print'?{...j,leather:'Bambi print'}:j)}catch(e){}return []};
+const isBambi=j=>!!j&&(j.leather==='Bambi print'||j.leather==='Deer print'); // renamed from deer print Dec 22, 2026
+function makeTime(p){const d=bag.length&&bag.every(isBambi)?'2–7':'2–10';return p?'Made by hand within '+d+' business days, then ready for pickup in Ottawa/Gatineau.':'Made by hand and shipped within '+d+' business days.'}
 const saveBag=items=>{try{items.length?localStorage.setItem(BAG,JSON.stringify({v:1,at:Date.now(),items})):localStorage.removeItem(BAG)}catch(e){}};
 const isVision=j=>!!(j.custom&&(j.customizations||[]).some(c=>c.type==='other'));
 const priceOf=j=>j.set?0:(j.custom?{A5:208,A6:178}[j.size]+40*Math.max(0,j.customizations.length-1):{A5:158,A6:128}[j.size])+(j.charms||[]).reduce((t,c)=>t+c.price*(c.quantity||1),0);
@@ -155,7 +157,7 @@ const gaItems=list=>[...regular(list).map(gaItem),...setsIn(list).map(g=>({item_
 const earlyCode=()=>{try{return localStorage.getItem('kass-bf-early')||''}catch(e){return ''}};
 const strip=j=>{const {id,...rest}=j;return rest};
 const TITLES={embroidery:'Embroidered initial',lace:'Laced spine',stipple:'Hand-stippled initial',wavy:'The wave journal',other:'Tell me your vision'};
-const surface=n=>'assets/leathers/'+(n==='Cognac'?'tan':n==='Deer print'?'deer':String(n).toLowerCase())+'-surface.webp';
+const surface=n=>'assets/leathers/'+(n==='Cognac'?'tan':(n==='Bambi print'||n==='Deer print')?'deer':String(n).toLowerCase())+'-surface.webp';
 const q=new URLSearchParams(location.search);
 const newId=()=>{try{return crypto.randomUUID().slice(0,8)}catch(e){return Math.random().toString(36).slice(2,10)}};
 const BAG_ID='kass-bag-id';
@@ -182,8 +184,8 @@ function itemProblem(j){
   if(off)return off.type==='other'?'Sorry, “Tell me your vision” requests aren’t available right now. Please edit this journal and choose another design.'
     :'Sorry, '+(OFF_NAMES[off.type]||off.type)+' isn’t available right now. Please edit this journal and choose another design.';
   const gone=(stock.soldOutSizes||{})[j.leather]||[];
-  if(j.leather==='Deer print'){if((stock.soldOut||[]).includes(j.leather))return 'Sorry, the deer print journals have sold out. Please remove it from your bag.';
-    if(gone.includes(j.size))return 'Sorry, the deer print '+j.size+' has sold out. Please remove it from your bag or choose the other size.'}
+  if(isBambi(j)){if((stock.soldOut||[]).includes('Bambi print'))return 'Sorry, the Bambi print journals have sold out. Please remove it from your bag.';const gone=(stock.soldOutSizes||{})['Bambi print']||[];
+    if(gone.includes(j.size))return 'Sorry, the Bambi print '+j.size+' has sold out. Please remove it from your bag or choose the other size.'}
   if((stock.soldOut||[]).includes(j.leather))return 'Sorry, '+j.leather+' has sold out. Please edit this journal and choose another leather.';
   if(gone.includes(j.size))return 'Sorry, '+j.leather+' has sold out in '+j.size+'. Please edit this journal and choose another leather or size.';
   const charm=(j.charms||[]).find(c=>(stock.charmsSoldOut||[]).includes(c.id));
@@ -237,7 +239,7 @@ function renderBag(){
     if(prob){const p=document.createElement('p');p.className='bag-problem';p.setAttribute('role','alert');p.textContent=prob;info.append(p)}
     if(isVision(j)){const p=document.createElement('p');p.className='bag-vision';p.textContent='Sent to Jessica as a request. She’ll email you to confirm the design and price before you pay.';info.append(p)}
     const acts=document.createElement('div');acts.className='bag-actions';
-    const edit=document.createElement('a');edit.className='textbutton';edit.href=(j.leather==='Deer print'?'/deer-print':'/design')+'?edit='+encodeURIComponent(j.id);edit.textContent='Edit';edit.setAttribute('aria-label','Edit journal '+(i+1));
+    const edit=document.createElement('a');edit.className='textbutton';edit.href=(isBambi(j)?'/deer-print':'/design')+'?edit='+encodeURIComponent(j.id);edit.textContent='Edit';edit.setAttribute('aria-label','Edit journal '+(i+1));
     const rm=document.createElement('button');rm.type='button';rm.className='textbutton';rm.textContent='Remove';rm.setAttribute('aria-label','Remove journal '+(i+1));
     rm.onclick=()=>{undo={items:[j],at:i};bag.splice(i,1);saveBag(bag);track('remove_from_cart',{currency:'CAD',items:[gaItem(j)]});refresh(true)};
     acts.append(edit,rm);info.append(acts);
@@ -245,7 +247,7 @@ function renderBag(){
   });
   el('add-journal').hidden=regular(bag).length>=MAX;
   el('bag-count').textContent=bag.length?bag.length+' journal'+(bag.length>1?'s':''):'';
-  const mtx=el('make-time');if(mtx)mtx.hidden=bag.some(j=>j.leather==='Deer print'); // deer print: no making-time line (pre-order)
+  const mtx=el('make-time');if(mtx){mtx.hidden=false;mtx.textContent=makeTime(pickup())} // Bambi print only: 2–7 days
   const n=el('bag-undo');
   if(undo){n.hidden=false;el('bag-undo-text').textContent=undo.items.length>1||undo.items[0].set?'Set removed.':'Journal removed.'}else n.hidden=true;
 }
@@ -259,7 +261,7 @@ function applyDelivery(){
   const p=pickup();
   el('ship-to').hidden=p;el('address-step').hidden=p;el('phone-optional').hidden=p;el('customer-phone').required=p;
   document.querySelectorAll('.delivery-opt').forEach(l=>l.classList.toggle('is-on',l.querySelector('input').checked));
-  const mt=el('make-time');if(mt)mt.textContent=p?'Made by hand within 2–10 business days, then ready for pickup in Ottawa/Gatineau.':'Made by hand and shipped within 2–10 business days.';
+  const mt=el('make-time');if(mt)mt.textContent=makeTime(p);
 }
 function restoreContact(){
   try{const c=JSON.parse(sessionStorage.getItem(CONTACT));if(c)for(const id of FIELDS)if(typeof c[id]==='string'&&el(id))el(id).value=c[id];if(c&&c.terms)el('terms').checked=true;if(c&&c.delivery==='pickup'){const r=document.querySelector('input[name=delivery][value=pickup]');if(r)r.checked=true}}catch(e){}
@@ -275,7 +277,7 @@ function labelsForCountry(){
   el('postal-label').textContent=c==='CA'?'Postal code':c==='US'?'ZIP code':'Postal code';
   el('postal-optional').hidden=c==='CA'||c==='US'||!c;
   const mt=el('make-time');
-  if(mt)mt.textContent=pickup()?'Made by hand within 2–10 business days, then ready for pickup in Ottawa/Gatineau.':'Made by hand and shipped within 2–10 business days.';
+  if(mt)mt.textContent=makeTime(pickup());
   const line=el('ship-country-line');
   if(line){
     const o=el('country').selectedOptions[0];
